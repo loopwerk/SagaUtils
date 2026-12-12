@@ -3,15 +3,19 @@ name: Create Release
 on:
   push:
     tags:
-      - "*"
+      - "*.*.*"
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   create-release:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Create changelog text
         id: changelog
